@@ -409,6 +409,22 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; letter-spacing
 .ba .before { background: #fff4f4; color: #8a3b3b; } .ba .after { background: #eefaf3; color: #1d6b43; }
 .ba b { display: block; font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 4px; opacity: 0.8; }
 
+/* ---------- Before/after slider ---------- */
+.ba-slider { --pos: 50%; position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--ink-2); user-select: none; -webkit-user-select: none; }
+.ba-slider img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; transition: transform 0.9s var(--ease); }
+.work-card:hover .ba-slider img { transform: scale(1.03); }
+.ba-slider .ba-before { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.ba-tag { position: absolute; top: 14px; z-index: 2; padding: 5px 12px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; pointer-events: none; backdrop-filter: blur(6px); transition: opacity 0.3s; }
+.t-before { left: 14px; background: rgba(255,255,255,0.9); color: #b42318; }
+.t-after { right: 14px; background: rgba(6,10,28,0.75); color: #3dffa0; }
+.ba-slider[data-near="left"] .t-before, .ba-slider[data-near="right"] .t-after { opacity: 0; }
+.ba-handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: #fff; z-index: 2; pointer-events: none; box-shadow: 0 0 14px rgba(0,0,0,0.45); }
+.ba-handle > span { position: absolute; top: 50%; left: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: #fff; color: var(--primary); display: grid; place-items: center; box-shadow: 0 8px 24px -6px rgba(0,0,0,0.5); transition: transform 0.35s var(--ease); }
+.ba-handle svg { width: 22px; height: 22px; }
+.ba-range { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; -webkit-appearance: none; appearance: none; touch-action: pan-y; }
+.ba-slider:hover .ba-handle > span, .ba-range:active ~ .ba-handle > span { transform: scale(1.12); }
+.ba-range:focus-visible ~ .ba-handle > span { outline: 3px solid var(--cyan); outline-offset: 3px; }
+
 /* ---------- Principles ---------- */
 .values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .big-quote { font-family: var(--font-head); font-size: clamp(1.8rem, 4.2vw, 3.4rem); font-weight: 600; line-height: 1.15; letter-spacing: -0.03em; color: #fff; max-width: 1000px; }

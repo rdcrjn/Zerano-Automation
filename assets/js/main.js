@@ -164,6 +164,37 @@
     });
   });
 
+  /* ---------- Before/after sliders ---------- */
+  var sliders = document.querySelectorAll('.ba-slider');
+  function setPos(s, v) {
+    s.style.setProperty('--pos', v + '%');
+    s.setAttribute('data-near', v < 14 ? 'left' : v > 86 ? 'right' : '');
+  }
+  sliders.forEach(function (s) {
+    var r = s.querySelector('.ba-range');
+    r.addEventListener('input', function () { s._touched = true; setPos(s, r.value); });
+  });
+  if ('IntersectionObserver' in window && !reduce) {
+    var sio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        sio.unobserve(en.target);
+        var s = en.target, r = s.querySelector('.ba-range'), t0 = null;
+        setTimeout(function () {
+          requestAnimationFrame(function step(t) {
+            if (s._touched) return;
+            if (!t0) t0 = t;
+            var p = Math.min((t - t0) / 1800, 1);
+            var v = 50 + Math.sin(p * Math.PI * 2) * 22 * (1 - p);
+            setPos(s, v); r.value = v;
+            if (p < 1) requestAnimationFrame(step);
+          });
+        }, 500);
+      });
+    }, { threshold: 0.5 });
+    sliders.forEach(function (s) { sio.observe(s); });
+  }
+
   /* ---------- Hide logo strip if no client logos are present ---------- */
   var logoStrip = document.querySelector('.logos');
   if (logoStrip) {
@@ -209,7 +240,7 @@
         document.getElementById('form-success').classList.add('show');
       }).catch(function () {
         btn.removeAttribute('disabled'); label.textContent = 'Submit Project Details';
-        msg.className = 'form-msg err'; msg.textContent = 'Something went wrong. Please try again, or email red@zeranoautomation.comi.';
+        msg.className = 'form-msg err'; msg.textContent = 'Something went wrong. Please try again, or email red@zeranoautomation.com.';
       });
     });
   }

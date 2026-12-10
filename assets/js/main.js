@@ -209,7 +209,7 @@
         document.getElementById('form-success').classList.add('show');
       }).catch(function () {
         btn.removeAttribute('disabled'); label.textContent = 'Submit Project Details';
-        msg.className = 'form-msg err'; msg.textContent = 'Something went wrong. Please try again, or email red@zeranoautomation.com.';
+        msg.className = 'form-msg err'; msg.textContent = 'Something went wrong. Please try again, or email info@zeranoautomation.com.';
       });
     });
   }

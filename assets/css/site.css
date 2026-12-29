@@ -478,6 +478,118 @@ table { width: 100%; border-collapse: collapse; } td, th { text-align: left; pad
 @media (min-width: 561px) { .task .unit { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 .task .unit { font-size: .86rem; color: var(--soft); font-weight: 500; }
 
+/* ---------- Phone scale: everything steps down together ---------- */
+@media (max-width: 560px) {
+  html { scroll-padding-top: 76px; }
+  body { font-size: 1rem; }
+  h1, .contact h1 { font-size: clamp(2rem, 9.2vw, 2.55rem); line-height: 1.04; }
+  h2 { font-size: clamp(1.5rem, 6.4vw, 1.95rem); }
+  h3 { font-size: 1.06rem; }
+  .lead { font-size: 1.04rem; line-height: 1.45; }
+  .small { font-size: .88rem; }
+  .band { padding-block: 56px; }
+
+  .head .wrap, .menu .wrap { height: 64px; }
+  .logo { gap: 10px; font-size: 1rem; min-height: 44px; }
+  .logo img { width: 34px; height: 34px; }
+  .burger { width: 44px; height: 44px; }
+  .burger span, .burger span::before { width: 22px; }
+  .burger span::before { translate: 0 7px; }
+  .menu nav a { font-size: clamp(1.6rem, 7.6vw, 2.1rem); line-height: 1.34; }
+
+  .btn { min-height: 46px; padding: 0 16px 0 18px; gap: 10px; font-size: .95rem; border-radius: 9px; }
+  .btn::after { width: 16px; height: 16px; }
+
+  .hero { padding-block: 36px 48px; }
+  .hero .row { gap: 28px; margin-top: 20px; }
+  .top { padding-block: 32px 40px; }
+
+  .machine { padding-block: 18px 28px; }
+  .tabs { border-radius: 11px; }
+  .tabs button { min-height: 38px; padding: 0 13px; border-radius: 8px; font-size: .88rem; }
+  .track { margin-top: 20px; gap: 14px; }
+  .step { grid-template-columns: 54px minmax(0, 1fr); column-gap: 14px; }
+  .step .dia { --s: 54px; }
+  .step h3 { margin-top: 4px; font-size: 1rem; }
+  .slot { font-size: .88rem; }
+  .slot .note, .slot .out { min-height: 64px; padding: 11px 13px; }
+  .race { font-size: .86rem; gap: 6px 10px; } .race i { height: 6px; }
+  .m-say { font-size: .9rem; }
+
+  .hours { padding-block: 44px; }
+  .hours h2 { font-size: 1.45rem; }
+  .big { font-size: clamp(4.6rem, 23vw, 6.4rem); margin: 22px 0 14px; }
+  .hours .foot-row { font-size: 1rem; }
+
+  .clients { padding-block: 32px; gap: 18px; }
+  .clients ul { gap: 20px 26px; }
+  .clients img { height: calc(var(--h, 46px) * .68); }
+
+  .sys a { padding: 18px 0; gap: 8px 16px; }
+  .sys strong { font-size: 1.28rem; }
+  .sys .note, .sys em { font-size: .88rem; }
+  .stages h3 { font-size: 1.02rem; } .stages p { font-size: .92rem; }
+
+  .hand-over { gap: 28px; }
+  .pad { padding: 20px; }
+  .pad textarea { font-size: 1.12rem; min-height: 130px; }
+
+  .svc h2 { margin-top: 22px; }
+  .ticks li { font-size: .94rem; padding-block: 9px; }
+  .tools { font-size: 1.32rem; }
+
+  .ex-head { margin-bottom: 24px; }
+  .ex-head .note { font-size: .88rem; padding: 12px 14px; }
+  .jump a { font-size: .92rem; }
+  .panel { padding: 16px; border-radius: 14px; }
+  .panel h3 { font-size: 1.04rem; margin-bottom: 8px; }
+  .f { font-size: .9rem; margin-top: 12px; }
+  .f input, .f select, .f textarea { min-height: 46px; font-size: 1rem; padding: 8px 12px; }
+  .log li { font-size: .92rem; padding-block: 12px; }
+  .mail p { font-size: .94rem; }
+  .em { font-size: .9rem; padding: 11px 13px; }
+  .lane h3 { font-size: 1rem; }
+  .deal { font-size: clamp(1.9rem, 8.6vw, 2.4rem); }
+  .switch { font-size: 1.05rem; gap: 12px; margin-top: 22px; }
+  .switch i { width: 62px; height: 34px; } .switch i::after { left: 4px; top: 4px; width: 26px; height: 26px; }
+  .switch[aria-checked=true] i::after { left: 32px; }
+  .receipt { padding: 34px 16px 20px; } .receipt h3 { font-size: 1.15rem; } .receipt li { font-size: .86rem; padding-block: 7px; }
+  .doc { padding: 20px; font-size: 1rem; } .doc h3 { font-size: 1.28rem; margin-bottom: 14px; }
+  .sign canvas { height: 96px; }
+  .filed, .msg { font-size: .92rem; padding: 13px 15px; }
+  .chart { height: 230px; margin-top: 22px; } .bar span { font-size: .76rem; } .wk { font-size: .72rem; gap: 6px; } .goal b { font-size: .86rem; }
+
+  .line .rail { left: 10px; }
+  .stage { padding-left: 40px; padding-bottom: 56px; gap: 20px; }
+  .stage h2 { font-size: 1.6rem; } .stage h2 .num { font-size: .92rem; margin-bottom: 8px; }
+  .sheet { padding: 16px; } .leak, .state { font-size: .9rem; }
+  .faq summary { font-size: 1.02rem; padding: 18px 0; } .faq summary::after { width: 18px; height: 18px; }
+  .faq details p { font-size: .95rem; }
+
+  .say { font-size: 1.28rem; }
+  .princ { gap: 36px; }
+
+  .task .nm { font-size: .95rem; }
+  .task input[type=number], .task input[type=text], .add input { min-height: 44px; font-size: 1rem; }
+  .sum { padding: 20px; } .sum .big { font-size: clamp(3.8rem, 19vw, 5.4rem); margin: 12px 0 10px; }
+  .sum p { font-size: 1rem; } .sum .leak { font-size: .9rem; }
+
+  .next { margin-top: 26px; } .next li { font-size: .95rem; padding-block: 13px; }
+  .direct { font-size: 1rem; margin-top: 22px; }
+
+  .foot { padding-block: 36px 40px; }
+  .foot .cols { gap: 18px 28px; }
+  .foot li a { min-height: 40px; font-size: .93rem; }
+  .foot ul:not(:last-child) { gap: 0 22px; }
+  .foot a[href*="linkedin.com"], .foot a[href*="instagram.com"], .foot a[href*="facebook.com"] { width: 40px; height: 40px; }
+  .foot a[href*="linkedin.com"]::before, .foot a[href*="instagram.com"]::before, .foot a[href*="facebook.com"]::before { width: 20px; height: 20px; }
+  .foot ul:last-child { margin: 0 0 0 -10px; }
+}
+/* tablets: a half step */
+@media (min-width: 561px) and (max-width: 1020px) {
+  .logo img { width: 38px; height: 38px; } .logo { font-size: 1.08rem; }
+  .btn { min-height: 50px; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   ::view-transition-group(*), ::view-transition-new(*), ::view-transition-old(*) { animation: none !important; }

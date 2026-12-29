@@ -149,6 +149,9 @@ h3 { font-size: 1.28rem; line-height: 1.2; letter-spacing: -.012em; font-weight:
 .hero::after { animation: arrive 1.5s .15s var(--ease) backwards; }
 @keyframes arrive { from { translate: calc(var(--m) * -.27) 0; opacity: 0; } }
 .hero h1 { max-width: 10.5em; }
+/* with the client logos straight after it, the opening leaves room for them on the first screen */
+.hero:has(+ .clients) { min-height: min(calc(100svh - 300px), 640px); padding-block: 56px 32px; }
+.hero + .clients { padding-block: 8px clamp(40px, 4.4vw, 60px); }
 .hero .row { display: grid; justify-items: start; gap: 40px; margin-top: clamp(26px, 2.6vw, 38px); }
 .hero .lead { max-width: 27em; }
 .top { --m: max(42vw, 440px); --r: -4vw; }
@@ -507,6 +510,7 @@ table { width: 100%; border-collapse: collapse; } td, th { text-align: left; pad
   .btn::after { width: 16px; height: 16px; }
 
   .hero { padding-block: 36px 48px; }
+  .hero:has(+ .clients) { min-height: 0; padding-block: 36px 28px; } .hero + .clients { padding-block: 4px 40px; }
   .hero .row { gap: 28px; margin-top: 20px; }
   .top { padding-block: 32px 40px; }
 

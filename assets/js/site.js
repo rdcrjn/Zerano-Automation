@@ -116,6 +116,17 @@
     whenSeen(track, () => setTimeout(run, still ? 0 : 900), .15);
   }
 
+  /* ---------- Client logos: an endless carousel ---------- */
+  $$('.clients ul').forEach(list => {
+    const box = make('div', 'marquee'), own = [...list.children];
+    list.before(box); box.append(list);
+    // one set is the logos twice over, so it is always wider than the screen; the second set follows it
+    for (let n = 0; n < 3; n++) own.forEach(li => {
+      const twin = li.cloneNode(true); twin.setAttribute('aria-hidden', 'true'); $('img', twin).alt = ''; list.append(twin);
+    });
+    box.style.setProperty('--t', own.length * 5.5 + 's');
+  });
+
   /* ---------- Sticky note at the foot of each page ---------- */
   $$('[data-handover]').forEach(f => {
     f.onsubmit = e => {

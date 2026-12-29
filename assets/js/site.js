@@ -123,7 +123,7 @@
       const v = $('textarea', f).value.trim();
       if (!v) { $('textarea', f).focus(); return; }
       store.set('zerano-note', 'I am tired of ' + v);
-      location.href = 'contact.html';
+      location.href = '/contact';
     };
   });
 

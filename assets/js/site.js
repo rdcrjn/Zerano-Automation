@@ -284,7 +284,7 @@
     canvas.onpointermove = e => { if (!last) return; const p = spot(e); ctx.beginPath(); ctx.moveTo(...last); ctx.lineTo(...p); ctx.stroke(); last = p; inked = true; };
     canvas.onpointerup = canvas.onpointercancel = () => { last = null; if (inked) file(); else hint.hidden = false; };
     $('[data-clear]', con).onclick = clear;
-    $('[data-auto-sign]', con).onclick = () => { clear(); pen(); ctx.font = 'italic 44px "Snell Roundhand", "Segoe Script", "Brush Script MT", cursive'; ctx.fillText('Jordan Rivera', 12, 78); inked = true; hint.hidden = true; file(); };
+    $('[data-auto-sign]', con).onclick = () => { clear(); pen(); ctx.font = `italic ${Math.min(44, canvas.clientWidth / 7)}px "Snell Roundhand", "Segoe Script", "Brush Script MT", cursive`; ctx.fillText('Jordan Rivera', 12, 78, canvas.clientWidth - 24); inked = true; hint.hidden = true; file(); };
     new ResizeObserver(size).observe(canvas);
   }
 

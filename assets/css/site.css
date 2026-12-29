@@ -205,8 +205,14 @@ input[type=range]:active::-webkit-slider-thumb { box-shadow: 0 0 0 10px rgb(255 
 .rl { display: flex; justify-content: space-between; font-weight: 600; }
 
 /* ---------- Clients ---------- */
-.clients { display: grid; grid-template-columns: minmax(150px, 1fr) 5fr; gap: 24px 60px; align-items: center; padding-block: clamp(40px, 4.6vw, 68px); }
-.clients ul { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 26px 34px; }
+.clients { display: grid; justify-items: center; gap: clamp(22px, 2.6vw, 34px); padding-block: clamp(44px, 5vw, 72px); text-align: center; }
+.clients ul { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 26px 40px; }
+/* the carousel: the script repeats the logos once, and the strip slides by exactly half its width */
+.clients .marquee { width: 100%; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.clients .marquee ul { flex-wrap: nowrap; justify-content: flex-start; width: max-content; gap: 0; animation: logos var(--t, 36s) linear infinite; }
+.clients .marquee li { flex: none; padding-inline: clamp(22px, 3vw, 44px); }
+.clients .marquee:hover ul { animation-play-state: paused; }
+@keyframes logos { to { translate: -50% 0; } }
 .clients img { width: auto; height: var(--h, 46px); filter: brightness(0) invert(1); }
 
 /* ---------- System list ---------- */
@@ -458,7 +464,7 @@ table { width: 100%; border-collapse: collapse; } td, th { text-align: left; pad
   .band:has(> .contact) { --m: 140vw; --r: -60vw; min-height: 0; } .hero { --m: 150vw; --r: -62vw; min-height: 0; padding-block: 44px 56px; } .top { --m: 110vw; --r: -48vw; }
   .hours .q, .clients, .hand-over, .ex-head, .princ li, .svc .cols, .reply { grid-template-columns: minmax(0, 1fr); }
   .ex-head .note { justify-self: start; max-width: 270px; }
-  .clients ul { justify-content: flex-start; } .clients img { height: calc(var(--h, 46px) * .82); }
+  .clients img { height: calc(var(--h, 46px) * .82); }
   .sys a { grid-template-columns: minmax(0, 1fr) auto; } .sys .note { grid-column: 1 / -1; justify-self: start; max-width: 260px; }
   .stages { grid-template-columns: minmax(0, 1fr); gap: 0; } .stages::before { left: 14px; right: auto; top: 10px; bottom: 60px; width: 2px; height: auto; } .stages li { padding: 0 0 28px 52px; }
   .sync { grid-template-columns: minmax(0, 1fr); } .sync .link { height: 70px; } .sync .link::before { inset: 0 auto 0 50%; width: 3px; height: auto; } .sync .link i { left: calc(50% - 9px); top: -9px; }
@@ -522,7 +528,7 @@ table { width: 100%; border-collapse: collapse; } td, th { text-align: left; pad
   .hours .foot-row { font-size: 1rem; }
 
   .clients { padding-block: 32px; gap: 18px; }
-  .clients ul { gap: 20px 26px; }
+  .clients .marquee li { padding-inline: 18px; }
   .clients img { height: calc(var(--h, 46px) * .68); }
 
   .sys a { padding: 18px 0; gap: 8px 16px; }
@@ -591,6 +597,7 @@ table { width: 100%; border-collapse: collapse; } td, th { text-align: left; pad
   .btn { min-height: 50px; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .clients .marquee { -webkit-mask-image: none; mask-image: none; } .clients .marquee ul { animation: none; flex-wrap: wrap; justify-content: center; width: auto; gap: 20px 0; } .clients .marquee [aria-hidden] { display: none; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   ::view-transition-group(*), ::view-transition-new(*), ::view-transition-old(*) { animation: none !important; }
 }
